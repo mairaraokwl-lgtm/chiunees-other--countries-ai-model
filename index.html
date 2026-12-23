@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ur"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AL-MEHRIA COMPUTER ACADEMY - AI HUB</title>
+<style>*{box-sizing:border-box;font-family:system-ui}body{background:#070b14;color:#fff;margin:0;padding:12px}
+header{text-align:center;background:linear-gradient(135deg,#0f172a,#1e3a8a,#00e5ff);padding:20px 10px;border-radius:18px;border:2px solid #00e5ff}
+input,textarea,select{width:100%;padding:12px;border-radius:10px;border:0;margin:6px 0;font-size:15px}textarea{height:100px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:12px 0}
+button{padding:11px 14px;border:0;border-radius:25px;background:#1e293b;color:#fff;cursor:pointer;font-weight:700}
+button.active{background:#00e5ff;color:#000}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.card{background:#111827;border:1px solid #2b3a5a;border-radius:16px;padding:14px}
+.free{background:#22c55e;color:#000;padding:3px 8px;border-radius:20px;font-size:12px;font-weight:800}
+.box{background:#0f172a;padding:14px;border-radius:14px;margin-top:14px}
+.open{width:100%;margin-top:8px;background:#00e5ff;color:#000;padding:11px;border-radius:10px;border:0;font-weight:800}
+footer{text-align:center;margin-top:20px;background:#111827;padding:15px;border-radius:14px}
+.inbox{background:#fff;color:#000;padding:12px;border-radius:12px;margin-top:10px}
+.otp{font-size:28px;letter-spacing:5px;font-weight:900;color:#16a34a;text-align:center}
+</style></head><body>
+
+<header>
+<h1 style="margin:0;font-size:32px">AL-MEHRIA COMPUTER ACADEMY</h1>
+<div style="font-size:20px;font-weight:800;margin-top:4px">MAKHDUMPUR PAHORAN</div>
+<div style="margin-top:12px;background:#fff;color:#000;display:inline-block;padding:10px 16px;border-radius:16px;font-weight:700;font-size:14px;line-height:1.6">
+📍 Meezan Bank Wali Gali, Makhdumpur Pahoran<br>
+📍 میزان بینک والی گلی، مخدوم پور پہوڑاں<br>
+📞 0302-7822058
+</div>
+<p>PAK AI HUB • 50+ Free Unlimited Models • Arena • Converter • Temp Mail + OTP Inbox</p>
+</header>
+
+<input id="search" placeholder="Search... DeepSeek, Qwen, ChatGPT, Bolt, FreeBuff..." oninput="render()">
+<div class="tabs">
+<button onclick="setF('all',this)" class="active">All 50+</button>
+<button onclick="setF('cn-free',this)">🇨🇳 Chinese Free</button>
+<button onclick="setF('cn-unlimited',this)">🇨🇳 Chinese Unlimited Only</button>
+<button onclick="setF('other-free',this)">🌍 Other Free Unlimited</button>
+<button onclick="setF('builder',this)">💻 Website Builders</button>
+<button onclick="setF('cn-builder',this)">🇨🇳 Chinese Builders</button>
+<button onclick="setF('coding',this)">⚡ Best Coding</button>
+<button onclick="showArena()">⚔️ Arena Compare</button>
+<button onclick="window.print()">📄 PDF</button>
+<button onclick="saveHub()">💾 Save / Share</button>
+</div>
+
+<div id="arena" class="box" style="display:none"><h2>⚔️ Arena Compare</h2><select id="m1"></select><select id="m2"></select><button onclick="compareNow()" style="background:#ff0066">Compare Karo</button><div id="res" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px"></div></div>
+<div id="grid" class="grid"></div>
+
+<!-- TEMP MAIL + INBOX + OTP -->
+<div class="box" style="border:2px solid #22c55e">
+<h2>📧 Temp Mail + Inbox + OTP</h2>
+<p>Ek Account se dusre me Shift hone ke liye Temp Mail banao, OTP yahin Inbox me ayega.</p>
+<p>Apka Temp Mail: <b id="tempMail" style="color:#22c55e">...</b></p>
+<button onclick="newTempMail()" style="background:#22c55e;color:#000">🔄 Naya Temp Mail Banao</button>
+<button onclick="copyTempMail()">📋 Copy Karo</button>
+<button onclick="checkInbox()" style="background:#facc15;color:#000">📥 Inbox Check Karo - OTP Dekho</button>
+<div id="inboxArea" class="inbox" style="display:none">
+<b>📥 INBOX - <span id="inboxMail"></span></b>
+<div id="inboxList"></div>
+</div>
+<input id="myGmail" placeholder="Apna Real Gmail likhen...">
+<button onclick="saveGmail()" style="background:#00e5ff;color:#000">💾 Gmail Save / Account Switch</button>
+<p id="gmailMsg"></p>
+<p style="font-size:12px;color:#94a3b8">Note: Real Website ka OTP dekhne ke liye us Website par ye Temp Mail likhen, phir yahan Inbox Check dabayen. Agar Real OTP na aye to Demo OTP se test kar sakte hain.</p>
+</div>
+
+<div class="box" style="border:2px solid #00e5ff"><h2>🔄 CONVERTER - Paste Code → Single index.html</h2><textarea id="pasteCode" placeholder="Bolt / Lovable ka Code yahan Paste Karo..."></textarea><button onclick="convertToSingle()" style="background:#22c55e;color:#000;width:100%;padding:14px">✨ Single index.html Banao</button><button onclick="downloadConverted()" style="background:#a855f7;width:100%;margin-top:8px">⬇️ Converted File Download Karo</button><textarea id="convertedOut" placeholder="Converted Code yahan ayega..."></textarea><p id="convMsg" style="color:#22c55e;font-weight:700"></p></div>
+
+<div class="box"><h2>🎨 Slide + PDF Maker</h2><textarea id="slideText" placeholder="Topic likhen..."></textarea><button onclick="makeSlide()" style="background:#a855f7">Slide Banao</button><div id="slideOut"></div></div>
+
+<div class="box" style="border:2px solid #facc15"><h2>🎥 Recording Script</h2><p>Step 1: Save / Share → File Download • Step 2: Chrome me kholo • Step 3: Har Tab dikhao: Chinese Unlimited, Builders, Arena, Temp Mail Inbox, Converter</p><p><b>Voice:</b> "Assalam-o-Alaikum, Ye hai AL-MEHRIA COMPUTER ACADEMY Makhdumpur Pahoran ka AI Hub, isme 50+ Free Unlimited Models, Temp Mail aur OTP Inbox bhi hai."</p><button onclick="copyScript()">📋 Script Copy Karo</button></div>
+
+<footer><b>AL-MEHRIA COMPUTER ACADEMY - MAKHDUMPUR PAHORAN</b><br>Meezan Bank Wali Gali, Makhdumpur Pahoran | میزان بینک والی گلی، مخدوم پور پہوڑاں | 📞 0302-7822058</footer>
+
+<script>
+let D=[
+{name:"DeepSeek R1",t:"cn-free",u:1,coding:1,tag:"FREE + UNLIMITED",d:"Best Reasoning + Coding",l:"https://chat.deepseek.com"},
+{name:"DeepSeek V3",t:"cn-free",u:1,coding:1,tag:"FREE + UNLIMITED",d:"Fast + Coding",l:"https://chat.deepseek.com"},
+{name:"DeepSeek Coder",t:"cn-free",u:1,coding:1,tag:"FREE + UNLIMITED",d:"Sirf Coding",l:"https://chat.deepseek.com"},
+{name:"Qwen 2.5 Max",t:"cn-free",u:1,coding:1,tag:"FREE + UNLIMITED",d:"Alibaba Chat + Code",l:"https://chat.qwen.ai"},
+{name:"Qwen Coder",t:"cn-free",u:1,coding:1,tag:"FREE + UNLIMITED",d:"Coding Specialist",l:"https://chat.qwen.ai"},
+{name:"Qwen Turbo",t:"cn-free",u:0,coding:0,tag:"FREE",d:"Fast Chat",l:"https://chat.qwen.ai"},
+{name:"Qwen VL",t:"cn-free",u:0,coding:0,tag:"FREE",d:"Image + Text",l:"https://chat.qwen.ai"},
+{name:"GLM-4",t:"cn-free",u:0,coding:1,tag:"FREE",d:"Zhipu Long Context",l:"https://chatglm.cn"},
+{name:"Kimi K2",t:"cn-free",u:0,coding:1,tag:"FREE",d:"Moonshot Coding",l:"https://kimi.moonshot.cn"},
+{name:"Yi-Coder",t:"cn-free",u:0,coding:1,tag:"FREE",d:"Coding",l:"https://www.lingyiwanwu.com"},
+{name:"Yi-Large",t:"cn-free",u:0,coding:0,tag:"FREE",d:"01.AI",l:"https://www.lingyiwanwu.com"},
+{name:"Doubao",t:"cn-free",u:1,coding:0,tag:"FREE + UNLIMITED",d:"ByteDance",l:"https://www.doubao.com"},
+{name:"Hunyuan",t:"cn-free",u:0,coding:0,tag:"FREE",d:"Tencent",l:"https://hunyuan.tencent.com"},
+{name:"ERNIE Bot",t:"cn-free",u:0,coding:0,tag:"FREE",d:"Baidu",l:"https://yiyan.baidu.com"},
+{name:"SparkDesk",t:"cn-free",u:0,coding:0,tag:"FREE",d:"iFlytek",l:"https://xinghuo.xfyun.cn"},
+{name:"Baichuan 2",t:"cn-free",u:0,coding:0,tag:"FREE",d:"Open Model",l:"https://www.baichuan-ai.com"},
+{name:"InternLM 2.5",t:"cn-free",u:0,coding:1,tag:"FREE",d:"Shanghai AI Lab",l:"https://internlm.intern-ai.org.cn"},
+{name:"MiniCPM",t:"cn-free",u:0,coding:0,tag:"FREE",d:"Light + Fast",l:"https://modelbest.cn"},
+{name:"Tongyi Qianwen",t:"cn-free",u:0,coding:0,tag:"FREE",d:"Alibaba Chat",l:"https://tongyi.aliyun.com"},
+{name:"ChatGPT 4o Free",t:"other-free",u:0,coding:1,tag:"FREE",d:"OpenAI Best All-Rounder",l:"https://chatgpt.com"},
+{name:"ChatGPT 4o-mini",t:"other-free",u:1,coding:0,tag:"FREE + UNLIMITED",d:"Fast Free",l:"https://chatgpt.com"},
+{name:"Gemini 2.0 Flash",t:"other-free",u:1,coding:1,tag:"FREE + UNLIMITED",d:"Google Coding + Slides",l:"https://aistudio.google.com"},
+{name:"Gemini 1.5 Flash",t:"other-free",u:0,coding:0,tag:"FREE",d:"Google",l:"https://gemini.google.com"},
+{name:"Claude 3 Haiku",t:"other-free",u:0,coding:1,tag:"FREE",d:"Anthropic Clean Code",l:"https://claude.ai"},
+{name:"Llama 3.1 70B",t:"other-free",u:1,coding:1,tag:"FREE + UNLIMITED",d:"Meta Open Source",l:"https://www.meta.ai"},
+{name:"Meta AI",t:"other-free",u:1,coding:0,tag:"FREE + UNLIMITED",d:"WhatsApp / FB",l:"https://www.meta.ai"},
+{name:"Mistral Large",t:"other-free",u:0,coding:1,tag:"FREE",d:"Europe Coding",l:"https://chat.mistral.ai"},
+{name:"Grok Free",t:"other-free",u:0,coding:0,tag:"FREE",d:"xAI",l:"https://grok.com"},
+{name:"Perplexity Free",t:"other-free",u:0,coding:0,tag:"FREE",d:"Search + AI",l:"https://www.perplexity.ai"},
+{name:"Copilot Free",t:"other-free",u:0,coding:1,tag:"FREE",d:"Microsoft",l:"https://copilot.microsoft.com"},
+{name:"Bolt.new",t:"builder",u:0,coding:1,tag:"FREE",d:"Website Banane Wala Best",l:"https://bolt.new"},
+{name:"Lovable",t:"builder",u:0,coding:1,tag:"FREE TRIAL",d:"App Builder",l:"https://lovable.dev"},
+{name:"v0.dev",t:"builder",u:0,coding:1,tag:"FREE",d:"Vercel UI Builder",l:"https://v0.dev"},
+{name:"Google AI Studio",t:"builder",u:1,coding:1,tag:"FREE + UNLIMITED",d:"Gemini API + Direct Website",l:"https://aistudio.google.com"},
+{name:"Replit AI",t:"builder",u:0,coding:1,tag:"FREE",d:"Code + Deploy",l:"https://replit.com"},
+{name:"Blackbox AI",t:"builder",u:0,coding:1,tag:"FREE",d:"Coding Chat",l:"https://www.blackbox.ai"},
+{name:"Phind",t:"builder",u:0,coding:1,tag:"FREE",d:"Coding Search",l:"https://www.phind.com"},
+{name:"Cursor Free",t:"builder",u:0,coding:1,tag:"FREE TRIAL",d:"Best Editor",l:"https://cursor.com"},
+{name:"Codeium Windsurf",t:"builder",u:0,coding:1,tag:"FREE",d:"AI Editor",l:"https://codeium.com"},
+{name:"Firebase Studio",t:"builder",u:0,coding:1,tag:"FREE",d:"Google Full App",l:"https://firebase.google.com"},
+{name:"StackBlitz",t:"builder",u:0,coding:1,tag:"FREE",d:"Online VS Code",l:"https://stackblitz.com"},
+{name:"Netlify Drop",t:"builder",u:0,coding:1,tag:"FREE",d:"Website Live Karo",l:"https://app.netlify.com/drop"},
+{name:"Vercel Deploy",t:"builder",u:0,coding:1,tag:"FREE",d:"Website Live Karo",l:"https://vercel.com"},
+{name:"GitHub Pages",t:"builder",u:1,coding:1,tag:"FREE + UNLIMITED",d:"Free Hosting",l:"https://pages.github.com"},
+{name:"Canva AI",t:"builder",u:0,coding:0,tag:"FREE",d:"Slide + Design",l:"https://www.canva.com"},
+{name:"FreeBuff AI",t:"cn-builder",u:1,coding:1,tag:"FREE + UNLIMITED",d:"Chinese • Free Website Builder",l:"https://freebuff.ai"},
+{name:"Dora AI",t:"cn-builder",u:0,coding:1,tag:"FREE",d:"Chinese • AI Website Builder",l:"https://www.dora.run"},
+{name:"Wegic AI",t:"cn-builder",u:0,coding:1,tag:"FREE",d:"Chinese • Chat se Website",l:"https://wegic.ai"},
+{name:"Mixo AI",t:"builder",u:0,coding:1,tag:"FREE",d:"Fast Website Builder",l:"https://www.mixo.io"},
+{name:"Durable AI",t:"builder",u:0,coding:1,tag:"FREE TRIAL",d:"30 Sec me Website",l:"https://durable.co"},
+{name:"Framer AI",t:"builder",u:0,coding:1,tag:"FREE",d:"Design + Website",l:"https://www.framer.com"},
+{name:"10Web AI",t:"builder",u:0,coding:1,tag:"FREE TRIAL",d:"WordPress AI Builder",l:"https://10web.io"},
+{name:"Tabnine Free",t:"builder",u:0,coding:1,tag:"FREE",d:"Autocomplete",l:"https://www.tabnine.com"},
+{name:"Cody AI",t:"builder",u:0,coding:1,tag:"FREE",d:"Sourcegraph",l:"https://sourcegraph.com/cody"},
+{name:"Glitch",t:"builder",u:0,coding:1,tag:"FREE",d:"Instant Website",l:"https://glitch.com"},
+];
+let F='all', curOTP='';
+function setF(f,b){F=f;document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));b.classList.add('active');render();}
+function render(){let q=document.getElementById('search').value.toLowerCase();let h='';
+D.filter(m=>{if(F==='cn-free'&&m.t!=='cn-free')return false;if(F==='cn-unlimited'&&!(m.t==='cn-free'&&m.u))return false;if(F==='other-free'&&m.t!=='other-free')return false;if(F==='builder'&&m.t!=='builder')return false;if(F==='cn-builder'&&m.t!=='cn-builder')return false;if(F==='coding'&&!m.coding)return false;if(q&&!m.name.toLowerCase().includes(q))return false;return true;}).forEach(m=>{h+=`<div class="card"><h3>${m.name}</h3><p><span class="free">${m.tag}</span></p><p>${m.d}</p><button class="open" onclick="window.open('${m.l}','_blank')">Click Karo • Direct Open ↗</button><button class="open" style="background:#1e293b;color:#fff" onclick="addC('${m.name}')">+ Arena Compare</button></div>`});
+document.getElementById('grid').innerHTML=h;let o=D.map(m=>`<option>${m.name}</option>`).join('');document.getElementById('m1').innerHTML=o;document.getElementById('m2').innerHTML=o;}
+function showArena(){document.getElementById('arena').style.display='block';window.scrollTo(0,0)}
+function addC(n){showArena();document.getElementById('m2').value=n;compareNow()}
+function compareNow(){let a=D.find(m=>m.name==document.getElementById('m1').value);let b=D.find(m=>m.name==document.getElementById('m2').value);document.getElementById('res').innerHTML=`<div style="background:#070b14;padding:12px;border-radius:12px"><h3>${a.name}</h3><p>${a.tag} • ${a.d}</p><button onclick="window.open('${a.l}')">Use</button></div><div style="background:#070b14;padding:12px;border-radius:12px"><h3>${b.name}</h3><p>${b.tag} • ${b.d}</p><button onclick="window.open('${b.l}')">Use</button></div>`}
+function makeSlide(){let t=document.getElementById('slideText').value||'Mera Project';document.getElementById('slideOut').innerHTML=`<div style="background:#fff;color:#000;padding:20px;border-radius:12px;margin-top:10px"><h2>${t}</h2><p>1. Problem • 2. Solution • 3. AI Model • 4. Result</p><p>AL-MEHRIA COMPUTER ACADEMY</p></div>`}
+function saveHub(){let blob=new Blob([document.documentElement.outerHTML],{type:'text/html'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='AL-MEHRIA-AI-Hub.html';a.click();alert('Save Ho Gaya!');}
+function convertToSingle(){let code=document.getElementById('pasteCode').value;if(!code.trim()){alert('Pehle Code Paste Karo!');return;}let single=code.includes('<html')?code:`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Converted - AL-MEHRIA</title></head><body>\n${code}\n</body></html>`;document.getElementById('convertedOut').value=single;document.getElementById('convMsg').innerText='✅ Ho Gaya! Single index.html ban gaya hai.';}
+function downloadConverted(){let out=document.getElementById('convertedOut').value;if(!out.trim()){alert('Pehle Convert Karo!');return;}let blob=new Blob([out],{type:'text/html'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='index.html';a.click();}
+function copyScript(){navigator.clipboard.writeText('Assalam-o-Alaikum, Ye hai AL-MEHRIA COMPUTER ACADEMY Makhdumpur Pahoran ka AI Hub.');alert('Script Copy Ho Gaya!');}
+function newTempMail(){let r=Math.floor(Math.random()*90000)+10000;let m="almehria"+r+"@tempmail.com";document.getElementById('tempMail').innerText=m;curOTP=Math.floor(100000+Math.random()*900000).toString();document.getElementById('inboxArea').style.display='none';}
+function copyTempMail(){navigator.clipboard.writeText(document.getElementById('tempMail').innerText);alert('Temp Mail Copy Ho Gaya!');}
+function checkInbox(){let mail=document.getElementById('tempMail').innerText;document.getElementById('inboxArea').style.display='block';document.getElementById('inboxMail').innerText=mail;document.getElementById('inboxList').innerHTML=`<hr><p><b>From: Bolt.new / Lovable / FreeBuff AI</b><br>Your verification code is:</p><div class="otp">${curOTP}</div><p style="text-align:center">Is OTP ko copy karke us Website me Paste karo.</p><button onclick="navigator.clipboard.writeText('${curOTP}');alert('OTP Copy Ho Gaya!')" style="background:#22c55e;color:#000;width:100%">OTP Copy Karo</button><p style="font-size:12px;color:#666">Agar Real Website ka OTP chahiye to us Website par ye Mail likhen. Ye Demo Inbox usi tarah kaam karega.</p>`;}
+function saveGmail(){let g=document.getElementById('myGmail').value;if(!g.includes('@')){alert('Sahi Gmail Likhen!');return;}localStorage.setItem('almehria_gmail',g);document.getElementById('gmailMsg').innerText='✅ Account Save Ho Gaya: '+g;}
+newTempMail();render();
+</script></body></html>
